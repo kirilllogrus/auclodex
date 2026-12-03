@@ -287,7 +287,11 @@ export const list = Effect.fn("PluginInternal.list")(function* () {
     gateway.hostForLocation(flags.enabled("browser_stream_tunnel")),
   )
   const resolve = (plugins: readonly InternalPlugin[]) =>
-    plugins.map(
+    plugins.filter((plugin) => !process.env.AUCLAUDEX_RELAY ||
+      (!ProviderPlugins.some((provider) => provider.id === plugin.id) &&
+       !WebSearchPlugins.some((provider) => provider.id === plugin.id) &&
+       plugin.id !== DynamicProviderPlugin.id &&
+       plugin.id !== WebFetchTool.Plugin.id)).map(
       (plugin) =>
         ({
           id: plugin.id,

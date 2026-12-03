@@ -16,13 +16,17 @@ export type DesktopWindowState = {
   settingsWindow?: boolean
 }
 
-export function createDesktopPlatform(api: ElectronAPI, windowState: DesktopWindowState): Platform {
+export function createDesktopPlatform(api: ElectronAPI, windowState: DesktopWindowState, hasKey = () => false): Platform {
   const os = desktopOS()
 
   return {
     platform: "desktop",
     os,
     version: windowState.version,
+    providerConnectionsAvailable: os !== "windows",
+    get modelRequestsAvailable() {
+      return os !== "windows" || hasKey()
+    },
     windowID: windowState.id,
     settingsWindow: windowState.settingsWindow,
     openSettingsWindow: (url) => api.openSettingsWindow(url),

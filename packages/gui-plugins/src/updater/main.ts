@@ -10,6 +10,7 @@ import { logContext } from "./log"
 import { make } from "./machine"
 
 const setup: Plugin.MainSetup = async (ctx) => {
+  if (process.env.AUCLAUDEX_RELAY) return
   const builtin = builtinMainContext(ctx)
   const build = ctx.app
   const lifecycle = builtin.lifecycle

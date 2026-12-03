@@ -211,7 +211,7 @@ function RootSettings() {
       { items: rootClientTabs.map((item) => ({ ...item, label: language.t(item.label) })) },
       {
         items: [
-          ...serverTabs.map((item) => ({
+          ...serverTabs.filter((item) => item.value !== "providers" || platform.providerConnectionsAvailable !== false).map((item) => ({
             ...item,
             label: language.t(item.label),
             onPrefetch: item.value === "workspaces" ? prefetchWorkspaces : undefined,

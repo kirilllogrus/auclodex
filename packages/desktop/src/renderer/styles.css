@@ -47,3 +47,62 @@
 .settings-extension-link {
   cursor: pointer;
 }
+
+.au-account-trigger {
+  position: fixed;
+  inset: 4px 146px auto auto;
+  z-index: 92;
+  anchor-name: --au-account;
+  app-region: no-drag;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 28px;
+  border-radius: 6px;
+  color: var(--v2-text-text-muted);
+}
+
+.au-account-trigger:hover,
+.au-account-trigger:has(+ .au-account-panel:popover-open),
+.au-account-panel button:hover {
+  background: var(--v2-background-bg-layer-2);
+  color: var(--v2-text-text-base);
+}
+
+.au-account-trigger:focus-visible,
+.au-account-panel button:focus-visible {
+  outline: 2px solid var(--v2-border-border-focus);
+  outline-offset: -2px;
+}
+
+.au-account-panel {
+  position: fixed;
+  position-anchor: --au-account;
+  inset: calc(anchor(bottom) + 6px) max(8px, anchor(right)) auto auto;
+  margin: 0;
+  box-sizing: border-box;
+  width: min(250px, calc(100vw - 16px));
+  padding: 14px;
+  border: 1px solid var(--v2-border-border-muted);
+  border-radius: 10px;
+  background: var(--v2-background-bg-base);
+  color: var(--v2-text-text-base);
+  box-shadow: var(--v2-elevation-floating);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.au-account-panel h2 { margin: 0; font-size: 14px; font-weight: 600; }
+.au-account-panel p { margin: 6px 0 12px; color: var(--v2-text-text-muted); }
+.au-account-key { display: flex; justify-content: space-between; gap: 8px; padding-top: 10px; border-top: 1px solid var(--v2-border-border-muted); }
+.au-account-key span:last-child { color: var(--v2-text-text-muted); }
+.au-account-panel button { margin: 8px 0 -4px -6px; padding: 4px 6px; border-radius: 5px; font-weight: 500; }
+
+.au-account-panel { padding: 0; }
+.au-account-panel h2 { padding: 12px 14px; border-bottom: 1px solid var(--v2-border-border-muted); }
+.au-account-key { display: grid; gap: 3px; border: 0; padding: 12px 14px 5px; }
+.au-account-key span:last-child { font-variant-numeric: tabular-nums; }
+.au-account-panel button { display: block; width: 100%; margin: 0; padding: 9px 14px; text-align: start; border-radius: 0; }
+.au-account-panel .au-logout { color: var(--text-critical, #e65454); border-top: 1px solid var(--v2-border-border-muted); }
+.au-key-warning { position: fixed; top: 44px; left: 50%; transform: translateX(-50%); z-index: 81; max-width: 90vw; background: var(--v2-background-bg-base); border-radius: 6px; color: var(--text-critical, #e65454); box-shadow: var(--v2-elevation-raised); }
+.au-key-warning button { padding: 5px 12px; }

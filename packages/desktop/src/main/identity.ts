@@ -23,6 +23,10 @@ const appIDs: Record<Channel, string> = {
 const LOCAL_APP_USER_MODEL_ID = "ai.opencode.desktop.local"
 
 export function resolveIdentity(channel: Channel, packaged: boolean) {
+  if (process.platform === "win32") {
+    const appID = packaged ? "ru.aiupdate.auclaudex" : "ru.aiupdate.auclaudex.dev"
+    return { appName: "AuClaudex", appID, appUserModelID: appID }
+  }
   return {
     appName: packaged ? appNames[channel] : "OpenCode Dev",
     appID: packaged ? appIDs[channel] : "ai.opencode.desktop.dev",

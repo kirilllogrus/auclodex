@@ -836,7 +836,7 @@ export const decodeCompiledSnapshot = (compiled: CompiledSnapshot, speeds = fals
 // day rollover for date-scoped promo prices) because one isolate can host many
 // runtimes (Cloudflare colocates Durable Object instances).
 const bundledCache: { day?: string; readonly values: Map<boolean, readonly Snapshot[]> } = { values: new Map() }
-const bundledSnapshot = (speeds: boolean) =>
+export const bundledSnapshot = (speeds: boolean) =>
   Effect.suspend(() => {
     const day = utcDay()
     if (bundledCache.day !== day) {
@@ -880,7 +880,7 @@ export const layer = (options?: Options) =>
       )
 
       const source = options?.url || defaultSource
-      const fetch = options?.fetch ?? true
+      const fetch = !process.env.AUCLAUDEX_RELAY && (options?.fetch ?? true)
       const useKV = !options?.file
       const userAgent = App.useragent(app)
       const key = cacheKey(source)

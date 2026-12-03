@@ -405,7 +405,28 @@ export const layer = (options?: Options) =>
           ...direct,
           ...projectSupplementary,
         ]
-        const above = [...content, ...managedSettings]
+        const gatewayModels = process.env.AUCLAUDEX_RELAY ? yield* Effect.gen(function* () {
+          const { bundledSnapshot } = yield* Effect.promise(() => import("./models-dev.js"))
+          const catalog = yield* bundledSnapshot(false).pipe(Effect.orDie)
+          const models = catalog.find((provider) => provider.info.id === "openrouter")?.models ?? []
+          return Object.fromEntries(models.filter((model) => model.type === "chat" && model.status !== "deprecated" && model.id === model.modelID && !model.id.startsWith("openrouter/")).map((model) =>
+            [model.id, { name: model.name, type: model.type, capabilities: { tools: model.capabilities.tools, input: model.capabilities.input, output: model.capabilities.output }, limit: model.limit }],
+          ))
+        }) : {}
+        const aiupdate = process.env.AUCLAUDEX_RELAY
+          ? yield* parseInfo(JSON.stringify({
+              model: gatewayModels["anthropic/claude-sonnet-4.5"] ? "aiupdate/anthropic/claude-sonnet-4.5" : undefined,
+              providers: {
+                aiupdate: {
+                  name: "AI UPDATE",
+                  package: "@opencode/ai/providers/openai-compatible",
+                  settings: { baseURL: process.env.AUCLAUDEX_RELAY },
+                  models: gatewayModels,
+                },
+              },
+            }), "AI UPDATE")
+          : undefined
+        const above = [...content, ...managedSettings, ...(aiupdate ? [new Document({ type: "document", info: aiupdate })] : [])]
         // Config can't read the Flag service, which reads Config, so it resolves project_overlay from everything but
         // the overlay itself.
         const overlay = FlagResolve.resolve({ entries: [...below, ...above], channel: app.channel, overrides })

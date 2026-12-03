@@ -2,6 +2,7 @@ import { app } from "electron"
 import type { Endpoint } from "@opencode/client/service"
 import { Context, Effect, FileSystem, Layer, Option, Path, Schema } from "effect"
 import { SidecarChanged } from "../../shared/ipc-rpc/events"
+import { aiupdateServiceFile, pathForAiupdateState } from "../aiupdate"
 import { CHANNEL } from "../constants"
 import { emitIpcEvent } from "../ipc-events"
 import { ApplicationLifecycle } from "../lifecycle"
@@ -49,7 +50,7 @@ export const layer = Layer.effect(
     // way: the next app adopts it, or replaces it when its version differs.
     const remove = yield* shutdown.add({
       stop: Effect.suspend(() =>
-        endsApp(lifecycle.state()) && !getKeepServiceRunning()
+        endsApp(lifecycle.state()) && (process.env.AUCLAUDEX_RELAY || !getKeepServiceRunning())
           ? machine.dispose.pipe(Effect.andThen(stop()), Effect.provide(context))
           : Effect.void,
       ),
@@ -80,13 +81,14 @@ const ensure = Effect.fn("BackgroundService.ensure")(function* (mode: Background
   const run = (version = setup.version) =>
     setup.client.Service.ensure({
       file: setup.file,
+      env: process.env.AUCLAUDEX_RELAY ? { XDG_STATE_HOME: pathForAiupdateState() } : undefined,
       version,
-      // A fixed port makes a second contender fail to bind and back off; port 0 never collides, so two
-      // services could boot against the same database.
+      // AuClaudex holds its desktop profile lock and uses a private loopback port to avoid other apps.
       command: [
         ...setup.cli.command,
         "serve",
         "--service",
+        ...(process.env.AUCLAUDEX_RELAY ? ["--hostname", "127.0.0.1", "--port", "0"] : []),
         ...(setup.isolated ? ["--hostname", "0.0.0.0", "--port", String(0x0c0c)] : []),
       ],
       onStart: (reason, previousVersion) =>
@@ -147,6 +149,8 @@ const prepare = Effect.fn("BackgroundService.prepare")(function* (mode: Backgrou
 })
 
 function serviceFile(path: Path.Path, reuse: boolean) {
+  if (process.env.AUCLAUDEX_RELAY) return aiupdateServiceFile()
+
   if (reuse) return process.env.OPENCODE_DESKTOP_REUSE_SERVICE_FILE || undefined
 
   return process.env.OPENCODE_DESKTOP_SERVER_CHANNEL === "local"

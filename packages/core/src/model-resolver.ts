@@ -536,6 +536,22 @@ export const layer = Layer.effect(
       return { provider, credential, runtimeInfo }
     })
     const load = Effect.fn("ModelResolver.resolveModel")(function* (selected: Info, variant?: VariantID) {
+      if (process.env.AUCLAUDEX_RELAY && process.env.AUCLAUDEX_RELAY_TOKEN) {
+        if (selected.providerID !== Provider.ID.make("aiupdate")) return yield* Effect.die(new Error("AI UPDATE model unavailable"))
+        const model = yield* fromCatalogModel({
+          ...selected,
+          modelID: selected.id,
+          package: "@opencode/ai/providers/openai-compatible",
+          settings: { baseURL: process.env.AUCLAUDEX_RELAY, apiKey: process.env.AUCLAUDEX_RELAY_TOKEN },
+        }, undefined, dependencies)
+        return {
+          model,
+          ref: Ref.make({ id: selected.id, providerID: selected.providerID }),
+          capabilities: selected.capabilities,
+          cost: selected.cost,
+          limit: selected.limit,
+        }
+      }
       const { provider, credential, runtimeInfo } = yield* prepare(selected, variant)
       const model = yield* fromCatalogModel(runtimeInfo, credential, dependencies)
       const runtime =
@@ -567,6 +583,7 @@ export const layer = Layer.effect(
       type: Model.Type,
       is: (value: unknown) => value is Runtime,
     ) {
+      if (process.env.AUCLAUDEX_RELAY) return undefined
       const info = (yield* models.available([type])).find(
         (model) => model.providerID === ref.providerID && model.id === ref.id,
       )
@@ -593,7 +610,10 @@ export const layer = Layer.effect(
     })
     return Service.of({
       resolve: Effect.fn("ModelResolver.resolve")(function* (requested) {
-        const selected = requested ? yield* models.get(requested.providerID, requested.id) : yield* fallback()
+        const legacyDefault = process.env.AUCLAUDEX_RELAY && requested?.providerID === "aiupdate" && requested.id === "default"
+        const selected = requested && !legacyDefault
+          ? yield* models.get(requested.providerID, requested.id)
+          : yield* fallback()
         if (!selected) return undefined
         return yield* load(selected, requested?.variant)
       }),

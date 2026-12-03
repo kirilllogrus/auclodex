@@ -15,6 +15,7 @@ import { formatKeybind, useCommand } from "@/shell/commands/command"
 import { useLanguage } from "@/runtime/i18n/language"
 import { useUsageFormat } from "@/usage/format"
 import type { ModelBadge } from "@/usage/limits"
+import { usePlatform } from "@/runtime/platform/platform"
 import type { ComposerModel } from "./model"
 import type { ComposerModelLabel } from "./model-label"
 import {
@@ -35,6 +36,8 @@ export function Composer(props: {
   const command = useCommand()
   const language = useLanguage()
 
+  const platform = usePlatform()
+
   const modelName = () => {
     const preview = props.model.model.preview
 
@@ -52,6 +55,8 @@ export function Composer(props: {
   }
 
   const modelLabel = () => {
+    if (platform.providerConnectionsAvailable === false) return { model: modelName() }
+
     const preview = props.model.model.preview
     const label = preview ? preview.label : props.model.model.label
 
@@ -79,7 +84,7 @@ export function Composer(props: {
           <ComposerModelControl
             loading={props.model.model.loading}
             preview={!!props.model.model.preview}
-            paid={props.model.model.paid}
+            paid={platform.providerConnectionsAvailable === false || props.model.model.paid}
             badge={(props.model.model.preview ?? props.model.model).badge}
             title={language.t("command.model.choose")}
             keybind={command.keybindParts("model.choose")}

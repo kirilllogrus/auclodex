@@ -137,6 +137,14 @@ const getBase = (appId: string): Configuration => {
 
       if (arch !== target.cpu) throw new Error(`Packaging ${arch} Electron with the ${target.target} CLI`)
       const resources = context.packager.getResourcesDir(context.appOutDir)
+      if (appId === "ru.aiupdate.auclaudex") {
+        for (const file of ["xray.exe", "LICENSE", "profile.json"]) {
+          const entry = await stat(path.join(resources, "aiupdate-tunnel", file))
+
+          if (!entry.isFile() || !entry.size) throw new Error(`Missing model tunnel resource: ${file}`)
+        }
+      }
+
       await verifyPreviewBinding(resources, context.electronPlatformName, arch)
       const cli = path.join(resources, context.electronPlatformName === "win32" ? "opencode-cli.exe" : "opencode-cli")
 
@@ -233,6 +241,30 @@ const getBase = (appId: string): Configuration => {
 }
 
 export function getConfig() {
+  if (process.env.OPENCODE_TARGET === "windows-x64") {
+    const tunnel = process.env.AUCLAUDEX_XRAY_RESOURCES
+    if (!tunnel) throw new Error("Set AUCLAUDEX_XRAY_RESOURCES to the AuClaudex distribution profile directory")
+    const appId = "ru.aiupdate.auclaudex"
+    const base = getBase(appId)
+    return {
+      ...base,
+      appId,
+      productName: "AuClaudex",
+      artifactName: "AuClaudex-${version}-windows-x64.${ext}",
+      extraResources: [
+        ...(Array.isArray(base.extraResources) ? base.extraResources : []),
+        { from: "../../LICENSE", to: "LICENSE.txt" },
+        { from: tunnel, to: "aiupdate-tunnel", filter: ["xray.exe", "LICENSE", "profile.json"] },
+      ],
+      protocols: { name: "AuClaudex", schemes: ["opencode"] },
+      win: { ...base.win, verifyUpdateCodeSignature: true, signtoolOptions: { publisherName: "AI UPDATE" } },
+      publish: {
+        provider: "generic" as const,
+        url: "https://agent-api.aiupdate.ru/api/client/updates/auclaudex",
+        channel: "latest",
+      },
+    }
+  }
   const channel = resolveChannel()
   const appId = APP_IDS[channel]
   const base = getBase(appId)

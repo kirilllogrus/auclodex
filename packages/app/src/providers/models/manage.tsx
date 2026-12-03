@@ -1,3 +1,4 @@
+import { usePlatform } from "@/runtime/platform/platform"
 import { Button } from "@opencode/ui/button"
 import { Dialog, DialogBody, DialogHeader, DialogTitleGroup } from "@opencode/ui/dialog"
 import { Icon } from "@opencode/ui/icon"
@@ -22,6 +23,7 @@ import "./manage.css"
 type ModelItem = ReturnType<ReturnType<typeof useLocal>["model"]["list"]>[number]
 
 export const DialogManageModels: Component = () => {
+  const platform = usePlatform()
   const local = useLocal()
   const language = useLanguage()
   const dialog = useDialog()
@@ -115,9 +117,11 @@ export const DialogManageModels: Component = () => {
           title={language.t("dialog.model.manage")}
           description={language.t("dialog.model.manage.description")}
         />
-        <Button variant="neutral" size="small" icon="plus" class="-me-0.5" onClick={handleConnectProvider}>
+        <Show when={platform.providerConnectionsAvailable !== false}>
+          <Button variant="neutral" size="small" icon="plus" class="-me-0.5" onClick={handleConnectProvider}>
           {language.t("command.provider.connect")}
-        </Button>
+          </Button>
+        </Show>
       </DialogHeader>
       <DialogBody class="flex min-h-0 flex-1 flex-col">
         <div class="manage-models-search search-dialog-search">
@@ -167,16 +171,18 @@ export const DialogManageModels: Component = () => {
                   </div>
                 }
               >
-                <ProviderModelSections
-                  groups={list.grouped.latest}
-                  managed={managed()}
-                  expanded={expanded}
-                  disabled={searching()}
-                  onExpandedChange={(key, value) => setStore("collapsed", key, !value)}
-                  onSetVisibility={setProviderVisibility}
-                  cards
-                  rows={(items) => <ModelRows items={items} />}
-                />
+                <Show when={platform.providerConnectionsAvailable !== false} fallback={<ModelRows items={list.grouped.latest.flatMap((group) => group.items)} />}>
+                  <ProviderModelSections
+                    groups={list.grouped.latest}
+                    managed={managed()}
+                    expanded={expanded}
+                    disabled={searching()}
+                    onExpandedChange={(key, value) => setStore("collapsed", key, !value)}
+                    onSetVisibility={setProviderVisibility}
+                    cards
+                    rows={(items) => <ModelRows items={items} />}
+                  />
+                </Show>
               </Show>
             </Show>
           </div>

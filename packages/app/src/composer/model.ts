@@ -54,7 +54,8 @@ export function createComposerModel(adapter: ComposerAdapter, options?: { queue?
   const server = useServer()
 
   const available = () =>
-    server.conn.type !== "plugin" || !server.conn.managed || server.ctx.sdk.connection.status() === "connected"
+    platform.modelRequestsAvailable !== false &&
+    (server.conn.type !== "plugin" || !server.conn.managed || server.ctx.sdk.connection.status() === "connected")
 
   const files = useFile()
   const links = usePluginHost().links

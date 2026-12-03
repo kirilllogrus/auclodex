@@ -34,6 +34,8 @@ export type FatalRendererErrorLog = {
 }
 
 type PlatformBase = {
+  providerConnectionsAvailable?: boolean
+  modelRequestsAvailable?: boolean
   requestMicrophone?(): Promise<boolean>
   setVoiceCallActive?(active: boolean): Promise<void>
   /** App version */

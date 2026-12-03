@@ -70,6 +70,7 @@ export const DialogConnectProvider: Component<{
   onDone?: () => void
   onConnected?: (provider: string) => void
 }> = (props) => {
+  if (usePlatform().providerConnectionsAvailable === false) return null
   const fallback = useProviderConnectController()
   const external = props.controller ?? fallback
   const language = useLanguage()

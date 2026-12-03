@@ -90,7 +90,7 @@ function cookie(locale: Locale) {
   return `oc_locale=${encodeURIComponent(locale)}; Path=/; Max-Age=31536000; SameSite=Lax`
 }
 
-const LOCALES: readonly Locale[] = DESKTOP_NATIVE_LOCALES
+const LOCALES: readonly Locale[] = ["en", "ru"]
 
 const LocaleSchema = Schema.Literals(DESKTOP_NATIVE_LOCALES)
 
@@ -201,11 +201,11 @@ function detectLocale(): Locale {
   // oxlint-disable-next-line anti-slop/no-runtime-typeof -- probing for a browser global
   if (typeof navigator !== "object") return "en"
 
-  return detectDesktopNativeLocale(navigator.languages?.length ? navigator.languages : [navigator.language])
+  return normalizeLocale(detectDesktopNativeLocale(navigator.languages?.length ? navigator.languages : [navigator.language]))
 }
 
 export function normalizeLocale(value: string): Locale {
-  return Option.getOrElse(Schema.decodeUnknownOption(LocaleSchema)(value), () => "en")
+  return /^ru(?:-|$)/i.test(value) ? "ru" : "en"
 }
 
 export const languageSchema = Persistence.struct({
@@ -248,7 +248,7 @@ export const { use: useLanguage, provider: LanguageProvider } = createSimpleCont
   name: "Language",
   gate: false,
   init: (props: { locale?: Locale; onNativeTranslations?: (bundle: DesktopNativeBundle) => void }) => {
-    const initial = props.locale ?? readStoredLocale() ?? detectLocale()
+    const initial = normalizeLocale(props.locale ?? readStoredLocale() ?? detectLocale())
 
     const [store, setStore, _, ready] = persisted({ ...Persist.global("language"), sync: true }, languageSchema, {
       locale: initial,

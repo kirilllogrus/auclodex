@@ -47,6 +47,7 @@ import {
 import { LoadingSplash } from "./startup/splash"
 import { getLastActiveUrl } from "./window/route-storage"
 import { DesktopMemoryRouter } from "./window/router"
+import { AiupdateDesktop } from "./aiupdate"
 
 const offline = { url: "http://127.0.0.1:0" }
 
@@ -58,7 +59,8 @@ export function DesktopApp(props: { api: ElectronAPI; version: string }) {
   const windowState = { id: props.api.getWindowID(), version: props.version, settingsWindow }
   const initialUrl = settingsWindow ? (bootstrap.initialUrl ?? "/settings") : getLastActiveUrl(windowState.id)
   const url = new URL(initialUrl, "http://localhost")
-  const platform = createDesktopPlatform(props.api, windowState)
+  const [hasKey, setHasKey] = createSignal(false)
+  const platform = createDesktopPlatform(props.api, windowState, hasKey)
 
   const startup = createStartupDriver({
     api: props.api,
@@ -158,7 +160,7 @@ export function DesktopApp(props: { api: ElectronAPI; version: string }) {
           startup.dispatch({ type: "theme.applied" })
         }}
       >
-        <DesktopShell />
+        {platform.os === "windows" ? <AiupdateDesktop onKeyChange={setHasKey}><DesktopShell /></AiupdateDesktop> : <DesktopShell />}
         <Show when={selectOverlayMounted(startup.state())}>
           <div
             data-component="startup-overlay"

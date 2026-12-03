@@ -78,7 +78,7 @@ export const dict = {
   "voice.captions.hide": "Hide captions",
   "voice.connecting": "Connecting…",
   "voice.you": "You:",
-  "voice.assistant": "OpenCode:",
+  "voice.assistant": "auclaudex:",
   "voice.failure.unavailable": "Voice calls need an OpenAI API key on this server.",
   "voice.failure.microphone": "Microphone access is required to call.",
   "voice.failure.dropped": "The call disconnected.",
@@ -119,7 +119,7 @@ export const dict = {
   "command.project.open": "Open project",
   "command.project.copyID": "Copy Project ID",
   "command.provider.connect": "Connect an integration",
-  "command.provider.connect.description": "Sign in to OpenCode or connect another model provider",
+  "command.provider.connect.description": "Sign in to auclaudex or connect another model provider",
   "command.settings.open": "Open settings",
   "command.settings.openWindow": "Open settings in new window",
   "command.config.reload": "Reload configuration",
@@ -128,7 +128,7 @@ export const dict = {
   "command.config.reload.done": "Configuration reloaded",
   "command.config.reload.failed": "Couldn't reload configuration",
   "command.usage.view": "View usage",
-  "command.usage.view.description": "See your OpenCode Go allowance and Console budgets",
+  "command.usage.view.description": "See your auclaudex Go allowance and Console budgets",
   "command.session.location.cycle": "Cycle session location",
   "command.session.branch.choose": "Choose base branch",
   "session.location.toggle": "Toggle session location",
@@ -208,7 +208,7 @@ export const dict = {
   "palette.session.location": "{{project}} · {{server}}",
 
   "dialog.provider.title": "Integrations",
-  "dialog.provider.description": "Connect services so OpenCode can use them.",
+  "dialog.provider.description": "Connect services so auclaudex can use them.",
   "dialog.provider.search.placeholder": "Search providers",
   "dialog.provider.empty": "No providers found",
   "dialog.provider.group.popular": "Popular",
@@ -251,7 +251,7 @@ export const dict = {
   "dialog.model.favorite": "Favorite",
   "dialog.model.unfavorite": "Unfavorite",
 
-  "dialog.model.unpaid.freeModels.title": "Free models provided by OpenCode",
+  "dialog.model.unpaid.freeModels.title": "Free models provided by auclaudex",
   "dialog.model.unpaid.addMore.title": "Add more models from popular providers",
   "dialog.model.unpaid.viewMoreProviders": "See 70+ more providers",
 
@@ -267,17 +267,17 @@ export const dict = {
   "provider.connect.breadcrumb.root": "Connect",
   "provider.connect.breadcrumb.label": "Connect steps",
   "provider.connect.methods.description": "Choose how to connect {{provider}}.",
-  "provider.connect.opencode.name": "OpenCode",
-  "provider.connect.opencode.freeName": "OpenCode Free",
+  "provider.connect.opencode.name": "auclaudex",
+  "provider.connect.opencode.freeName": "auclaudex Free",
   "provider.connect.console.retry": "Try again",
-  "provider.connect.console.start.title": "Connect OpenCode",
+  "provider.connect.console.start.title": "Connect auclaudex",
   "provider.connect.console.start.description":
-    "Use your Go subscription, your Console workspace's models, or OpenCode's free models.",
-  "provider.connect.console.start.signIn": "Sign in with OpenCode",
+    "Use your Go subscription, your Console workspace's models, or auclaudex's free models.",
+  "provider.connect.console.start.signIn": "Sign in with auclaudex",
   "provider.connect.console.start.apiKey": "Use an API key instead",
   "provider.connect.console.serviceKeyDescription":
-    "Paste an API key from OpenCode Console. Works with Go and pay-as-you-go.",
-  "provider.connect.console.key.label": "OpenCode API key",
+    "Paste an API key from auclaudex Console. Works with Go and pay-as-you-go.",
+  "provider.connect.console.key.label": "auclaudex API key",
   "provider.connect.console.key.console": "Open Console",
   "provider.connect.console.key.signIn": "Sign in instead",
   "provider.connect.console.instructions": "Confirm this code in your browser.",
@@ -299,7 +299,7 @@ export const dict = {
   "provider.connect.models.description": "Choose a model to start with. You can switch models anytime.",
   "provider.connect.models.available": "Available models",
   "provider.connect.chatgptWelcome.title": "ChatGPT connected",
-  "provider.connect.chatgptWelcome.description": "Eligible requests in OpenCode can use your ChatGPT plan.",
+  "provider.connect.chatgptWelcome.description": "Eligible requests in auclaudex can use your ChatGPT plan.",
   "provider.connect.chatgptWelcome.usage": "Manage usage in ChatGPT settings",
   "provider.connect.chatgptWelcome.confirm": "Got it",
   "provider.connect.models.list": "Models available from {{provider}}",
@@ -314,10 +314,10 @@ export const dict = {
   "provider.connect.chatgptUsageLimit.requestCopied": "Request copied. Send it to your workspace admin.",
   "provider.connect.chatgptUsageLimit.requestCopyFailed": "Couldn't copy. Send this to your workspace admin:",
   "provider.connect.chatgptUsageLimit.request":
-    "I've reached the limit for using my ChatGPT plan in OpenCode. Could you increase our workspace's usage limits so I can continue?\n\nGo to admin.openai.com → Workspace → Usage limits. Thank you!",
+    "I've reached the limit for using my ChatGPT plan in auclaudex. Could you increase our workspace's usage limits so I can continue?\n\nGo to admin.openai.com → Workspace → Usage limits. Thank you!",
   "provider.connect.console.refreshFailed":
     "Your account is connected, but we couldn't load your models. Try again to refresh them.",
-  "provider.connect.console.connected": "OpenCode connected",
+  "provider.connect.console.connected": "auclaudex connected",
   "provider.connect.console.noModels":
     "Your account is connected, but this Console workspace has no available models. Check its setup in Console, then refresh.",
   "provider.connect.console.modelsLoading": "Your models are still loading. Refresh to check again.",
@@ -325,7 +325,7 @@ export const dict = {
   "provider.connect.console.openingBrowser": "Opening browser",
   "provider.connect.remote.label": "on {{server}}",
   "provider.connect.remote.description":
-    "Your OpenCode credentials will be stored on this server. Models will be available through this server.",
+    "Your auclaudex credentials will be stored on this server. Models will be available through this server.",
   "provider.connect.claudeAgent.description":
     "Use your Claude plan or another Claude Code login. Install Claude Code and sign in first.",
   "provider.connect.claudeAgent.install": "Install Claude Code",
@@ -354,7 +354,7 @@ export const dict = {
   "provider.connect.status.waiting": "Waiting for authorization",
   "provider.connect.status.failed": "Authorization failed: {{error}}",
   "provider.connect.apiKey.description":
-    "Enter your {{provider}} API key to connect your account and use {{provider}} models in OpenCode.",
+    "Enter your {{provider}} API key to connect your account and use {{provider}} models in auclaudex.",
   "provider.connect.apiKey.label": "{{provider}} API key",
   "provider.connect.apiKey.placeholder": "API key",
   "provider.connect.apiKey.required": "API key is required",
@@ -371,7 +371,7 @@ export const dict = {
   "provider.connect.oauth.browserFailed": "We couldn't open your browser. Select Open browser to try again.",
   "provider.connect.oauth.paste.toggle": "Signing in from another device?",
   "provider.connect.oauth.paste.description":
-    "If your browser can't reach the machine running OpenCode, paste the URL it was redirected to.",
+    "If your browser can't reach the machine running auclaudex, paste the URL it was redirected to.",
   "provider.connect.oauth.expired": "Authorization expired",
   "provider.connect.toast.connected.title": "{{provider}} connected",
   "provider.connect.toast.connected.description": "{{provider}} models are now available to use.",
@@ -486,7 +486,7 @@ export const dict = {
   "dialog.mcp.signIn": "Sign in",
   "dialog.mcp.signIn.open": "Sign in to {{name}}",
   "dialog.mcp.signIn.description":
-    "Your browser opens so you can sign in to {{name}}. If it can't reach the machine running OpenCode, paste the URL it was redirected to below.",
+    "Your browser opens so you can sign in to {{name}}. If it can't reach the machine running auclaudex, paste the URL it was redirected to below.",
   "dialog.mcp.signIn.syncFailed": "Signed in, but couldn't refresh {{name}}: {{error}}",
   "dialog.mcp.error.details":
     "MCP server: {{name}}\nStatus: failed\nConfiguration: mcp.servers.{{name}}\nError: {{error}}",
@@ -551,13 +551,13 @@ export const dict = {
   "server.connect.pair.link": "Run this command on the server's computer to get a pairing link and QR code.",
   "server.connect.scan": "Scan QR code",
   "server.connect.scan.description": "Point your camera at the QR code shown by opencode pair.",
-  "server.connect.scan.invalid": "This is not an OpenCode pairing code. Scan the code shown by opencode pair.",
+  "server.connect.scan.invalid": "This is not an auclaudex pairing code. Scan the code shown by opencode pair.",
   "server.connect.scan.failed": "This browser could not read the QR code. Enter your connection details manually.",
   "server.connect.link.expired": "This pairing link expired or was already used. Run opencode pair to get a new one.",
   "server.connect.link.unreachable":
     "Could not reach {{url}}. Check that this device can reach the server, then try again.",
   "server.connect.link.legacy":
-    "This pairing code is from an older version of OpenCode. Update OpenCode on the server, then run opencode pair again.",
+    "This pairing code is from an older version of auclaudex. Update auclaudex on the server, then run opencode pair again.",
   "server.connect.camera": "Pairing camera",
   "server.connect.camera.starting": "Opening camera…",
   "server.connect.mixedContent":
@@ -580,7 +580,7 @@ export const dict = {
   "settings.servers.hidden": "Hidden",
 
   "server.row.incompatible":
-    "This server is running OpenCode {{version}}, which isn't compatible with this app. Upgrade it to OpenCode V2 to continue.",
+    "This server is running auclaudex {{version}}, which isn't compatible with this app. Upgrade it to auclaudex V2 to continue.",
 
   "dialog.project.edit.title": "Edit project",
   "dialog.project.edit.icon": "Icon",
@@ -649,7 +649,7 @@ export const dict = {
   "error.page.action.checkUpdates": "Check for updates",
   "error.page.action.updateTo": "Update to {{version}}",
   "error.page.circular": "[Circular]",
-  "error.page.report.prefix": "Please report this error to the OpenCode team",
+  "error.page.report.prefix": "Please report this error to the auclaudex team",
   "error.page.report.discord": "on Discord",
   "error.page.version": "Version: {{version}}",
 
@@ -673,7 +673,7 @@ export const dict = {
   "error.chain.didYouMean": "Did you mean: {{suggestions}}",
   "error.chain.modelNotFound": "Model not found: {{provider}}/{{model}}",
   "error.chain.checkConfig": "Check your config (opencode.json) provider/model names",
-  "error.chain.mcpFailed": 'MCP server "{{name}}" failed. Note, OpenCode does not support MCP authentication yet.',
+  "error.chain.mcpFailed": 'MCP server "{{name}}" failed. Note, auclaudex does not support MCP authentication yet.',
   "error.chain.providerAuthFailed": "Provider authentication failed ({{provider}}): {{message}}",
   "error.chain.providerInitFailed":
     'Failed to initialize provider "{{provider}}". Check credentials and configuration.',
@@ -720,7 +720,7 @@ export const dict = {
   "home.sessions.group.older": "Older",
   "home.providerTip": "Connect to 75+ providers to use other models, including Claude, GPT, Gemini, etc",
   "tips.browse.title": "Control your browser",
-  "tips.browse.description": "Let OpenCode work in your browser with your tabs, logins, and extensions.",
+  "tips.browse.description": "Let auclaudex work in your browser with your tabs, logins, and extensions.",
   "tips.browse.install": "Install",
   "tips.hex.title": "Use your voice",
   "tips.hex.description":
@@ -748,7 +748,7 @@ export const dict = {
   "session.error.notFound.closeTab": "Close Tab",
   "session.error.incompatible": "This server version isn't supported",
   "session.error.incompatible.description":
-    "{{server}} is running OpenCode {{version}}, which isn't compatible with this app. Upgrade the server to OpenCode V2 to continue.",
+    "{{server}} is running auclaudex {{version}}, which isn't compatible with this app. Upgrade the server to auclaudex V2 to continue.",
   "session.error.unreachable": "Can't reach this server",
   "session.error.unreachable.description":
     "{{server}} isn't responding, so this session can't load. It will open automatically once the server is reachable again.",
@@ -1271,11 +1271,11 @@ export const dict = {
   "settings.about.firstPublished": "First published in Missouri, USA",
   "settings.about.firstIllustrated": "First illustrated in London, England",
   "settings.about.website": "www.opencode.ai",
-  "settings.about.description": "OpenCode, the open source coding agent",
-  "settings.about.trademark": "OpenCode is a registered trademark of Anomaly Innovations, Inc.",
+  "settings.about.description": "auclaudex, the AI UPDATE coding agent",
+  "settings.about.trademark": "auclaudex by AI UPDATE",
   "settings.about.typeset": "Typeset in Inter and OpenMono",
   "settings.about.notices.title": "Third-party notices",
-  "settings.about.notices.description": "OpenCode includes the following open source software.",
+  "settings.about.notices.description": "auclaudex includes the following open source software.",
   "settings.about.notices.license": "License text",
   "settings.about.notices.fonts.title": "Fonts in the Office previews",
   "settings.about.notices.fonts.description":
@@ -1345,7 +1345,7 @@ export const dict = {
   "settings.extensions.sources.loadFailed": "Could not load extension sources",
   "settings.extensions.console.temporary":
     "Switches temporarily control MCP connections for the current project, not your Console preferences. Server configuration changes can reconnect them.",
-  "settings.extensions.console.replaced": "Replaces OpenCode Console",
+  "settings.extensions.console.replaced": "Replaces auclaudex Console",
   "settings.extensions.console.connect": "Connect {{name}} in Console",
   "settings.extensions.console.manage": "Manage {{name}} in Console",
   "project.browse.title": "Browse projects",
@@ -1360,7 +1360,7 @@ export const dict = {
   "project.settings.autoAccept.on": "On",
   "project.settings.autoAccept.off": "Off",
   "project.settings.name.title": "Project name",
-  "project.settings.name.description": "The name shown for this project throughout OpenCode",
+  "project.settings.name.description": "The name shown for this project throughout auclaudex",
   "project.settings.icon.description": "Recommended: 128×128px. Click or drag to upload an image.",
   "project.settings.color.description": "Used for the project icon when no custom image is set",
   "project.settings.worktree.startup.description": "Runs once after creating a new worktree",
@@ -1373,11 +1373,11 @@ export const dict = {
   "project.settings.extensions.added": "Added to this project",
   "project.settings.extensions.shared": "Shared with all projects",
   "project.settings.extensions.empty.mcps.title": "No MCPs yet",
-  "project.settings.extensions.empty.mcps.description": "MCPs available to OpenCode will appear here",
+  "project.settings.extensions.empty.mcps.description": "MCPs available to auclaudex will appear here",
   "project.settings.extensions.empty.plugins.title": "No plugins yet",
-  "project.settings.extensions.empty.plugins.description": "Plugins available to OpenCode will appear here",
+  "project.settings.extensions.empty.plugins.description": "Plugins available to auclaudex will appear here",
   "project.settings.extensions.empty.skills.title": "No skills yet",
-  "project.settings.extensions.empty.skills.description": "Skills available to OpenCode will appear here",
+  "project.settings.extensions.empty.skills.description": "Skills available to auclaudex will appear here",
   "project.settings.extensions.lsp.description": "Auto-detected from file types",
   "project.settings.extensions.lsp.configured": "Configured language servers",
   "project.settings.extensions.lsp.status.enabled": "Enabled in config",
@@ -1447,15 +1447,15 @@ export const dict = {
   "settings.timeline.category.commentary": "Commentary",
 
   "settings.general.row.language.title": "Language",
-  "settings.general.row.language.description": "Change the display language for OpenCode",
+  "settings.general.row.language.description": "Change the display language for auclaudex",
   "settings.general.row.shell.title": "Terminal shell",
   "settings.general.row.shell.description": "Shell used by the terminal and agent tools",
   "settings.general.row.shell.autoDefault": "Auto (Default)",
   "settings.general.row.shell.terminalOnly": "terminal only",
   "settings.general.row.colorScheme.title": "Color scheme",
-  "settings.general.row.colorScheme.description": "Choose whether OpenCode follows the system, light, or dark theme",
+  "settings.general.row.colorScheme.description": "Choose whether auclaudex follows the system, light, or dark theme",
   "settings.general.row.theme.title": "Theme",
-  "settings.general.row.theme.description": "Customise how OpenCode is themed.",
+  "settings.general.row.theme.description": "Customise how auclaudex is themed.",
   "settings.appearance.theme.search": "Search themes",
   "settings.appearance.theme.clear": "Clear filter",
   "settings.general.row.font.title": "Code Font",
@@ -1485,10 +1485,10 @@ export const dict = {
   "settings.general.row.spellcheck.description": "Underline misspelled words while typing",
   "settings.general.row.smoothScrolling.title": "Smooth scrolling",
   "settings.general.row.smoothScrolling.description":
-    "Animate mouse-wheel scrolling. Applies after restarting OpenCode",
+    "Animate mouse-wheel scrolling. Applies after restarting auclaudex",
   "settings.general.row.keepServiceRunning.title": "Keep running in the background",
   "settings.general.row.keepServiceRunning.description":
-    "Keep sessions, terminals and MCP servers going after you quit. Turn off to stop OpenCode, including for the CLI, when the app quits",
+    "Keep sessions, terminals and MCP servers going after you quit. Turn off to stop auclaudex, including for the CLI, when the app quits",
 
   "sound.option.none": "None",
   "sound.option.alert01": "Alert 01",
@@ -1680,7 +1680,7 @@ export const dict = {
   "settings.workspaces.description": "Review worktrees and manage disk usage",
   "settings.workspaces.filter.all": "All projects",
   "settings.workspaces.empty": "No worktrees yet",
-  "settings.workspaces.empty.description": "Worktrees created in OpenCode will appear here",
+  "settings.workspaces.empty.description": "Worktrees created in auclaudex will appear here",
   "settings.workspaces.count.one": "{{count}} worktree",
   "settings.workspaces.count.other": "{{count}} worktrees",
   "settings.workspaces.sessions.one": "{{count}} session in {{project}}",
@@ -1731,7 +1731,7 @@ export const dict = {
   "workspace.delete.button": "Delete worktree",
 
   "deepLink.open.title": "Open “{{name}}” as a project?",
-  "deepLink.open.description": "A link asked OpenCode to open this folder.",
+  "deepLink.open.description": "A link asked auclaudex to open this folder.",
   "deepLink.open.folder": "Folder",
   "deepLink.open.prompt": "Prompt",
   "deepLink.open.warning": "Opening a folder runs the plugins and settings inside it. Only open folders you trust.",
@@ -1752,8 +1752,8 @@ export const dict = {
   "lab.grid": "Grid",
 
   "usage.title": "Usage",
-  "usage.section.go": "OpenCode Go",
-  "usage.section.console": "OpenCode Console",
+  "usage.section.go": "auclaudex Go",
+  "usage.section.console": "auclaudex Console",
   "usage.workspace.fallback": "your workspace",
   "usage.time": "{{date}} at {{time}} ({{zone}})",
   "usage.go.rolling": "Rolling",
@@ -1764,7 +1764,7 @@ export const dict = {
   "usage.go.window.rolling": "5-hour",
   "usage.go.window.weekly": "Weekly",
   "usage.go.window.monthly": "Monthly",
-  "usage.go.meter.label": "OpenCode Go usage: {{status}}",
+  "usage.go.meter.label": "auclaudex Go usage: {{status}}",
   "usage.go.meter.resets": "Resets {{time}}",
   "usage.go.viewAll": "View all usage",
   "usage.duration.days": "{{days}}d {{hours}}h",
@@ -1821,8 +1821,8 @@ export const dict = {
   "usage.footer.budgetsReset": "Budgets reset {{time}}",
   "usage.footer.creditsOnly": "Spend is limited only by {{workspace}}'s credits",
   "usage.footer.details": "View details",
-  "usage.signedOut.title": "Not signed in to OpenCode Console",
-  "usage.signedOut.body": "Connect OpenCode Console to see your workspace's budgets and Go usage.",
+  "usage.signedOut.title": "Not signed in to auclaudex Console",
+  "usage.signedOut.body": "Connect auclaudex Console to see your workspace's budgets and Go usage.",
   "usage.error": "Usage limits couldn't be loaded.",
   "usage.retry": "Try again",
 }

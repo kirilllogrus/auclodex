@@ -17,4 +17,4 @@ startDesktopMenu(api)
 
 render(() => <DesktopApp api={api} version={version} />, root)
 
-void initializeSentry(version)
+if (!navigator.userAgent.includes("Windows")) void initializeSentry(version)

@@ -1,3 +1,4 @@
+import { usePlatform } from "@/runtime/platform/platform"
 import { useCommand, type CommandOption } from "@/shell/commands/command"
 import { useLanguage } from "@/runtime/i18n/language"
 import { DialogSelectModel } from "@/providers/models/select-dialog"
@@ -20,6 +21,7 @@ const withCategory = (category: string) => {
 }
 
 export const useComposerCommands = (input: { model?: ModelSelection } = {}) => {
+  const platform = usePlatform()
   const command = useCommand()
   const dialog = useDialog()
   const language = useLanguage()
@@ -140,13 +142,13 @@ export const useComposerCommands = (input: { model?: ModelSelection } = {}) => {
       description: language.t("command.usage.view.description"),
       onSelect: () => void viewUsage(),
     }),
-    providerCommand({
+    ...(platform.providerConnectionsAvailable === false ? [] : [providerCommand({
       id: "provider.connect",
       title: language.t("command.provider.connect"),
       description: language.t("command.provider.connect.description"),
       slash: "connect",
       onSelect: connectProvider,
-    }),
+    })]),
     serverCommand({
       id: "config.reload",
       title: language.t("command.config.reload"),

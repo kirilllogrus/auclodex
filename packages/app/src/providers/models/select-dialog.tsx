@@ -1,3 +1,4 @@
+import { usePlatform } from "@/runtime/platform/platform"
 import { Popover } from "@kobalte/core/popover"
 import {
   batch,
@@ -116,6 +117,7 @@ const ModelList: Component<{
   onSelect: () => void
   model?: ModelState
 }> = (props) => {
+  const platform = usePlatform()
   const language = useLanguage()
   const usage = createModelUsage({ refresh: true })
 
@@ -144,6 +146,7 @@ const ModelList: Component<{
   // Rows in display order: ProviderModelSections nests every managed provider at the first one's position and lists
   // the free models last.
   const visibleModels = () => {
+    if (platform.providerConnectionsAvailable === false) return models()
     const split = splitFreeModels(modelGroups())
     const first = split.groups.findIndex((group) => managedIDs().has(group.category))
 
@@ -302,14 +305,16 @@ const ModelList: Component<{
             when={models().length > 0}
             fallback={<div class="settings-models-status">{language.t("dialog.model.empty")}</div>}
           >
-            <ProviderModelSections
-              groups={modelGroups()}
-              managed={managed()}
-              expanded={expanded}
-              disabled={store.search.length > 0}
-              onExpandedChange={(key, value) => setStore("collapsed", key, !value)}
-              rows={(items) => <ModelRows items={items} mobile={props.mobile} />}
-            />
+            <Show when={platform.providerConnectionsAvailable !== false} fallback={<ModelRows items={models()} mobile={props.mobile} />}>
+              <ProviderModelSections
+                groups={modelGroups()}
+                managed={managed()}
+                expanded={expanded}
+                disabled={store.search.length > 0}
+                onExpandedChange={(key, value) => setStore("collapsed", key, !value)}
+                rows={(items) => <ModelRows items={items} mobile={props.mobile} />}
+              />
+            </Show>
           </Show>
         </div>
       </div>
@@ -328,6 +333,7 @@ export function ModelSelectorDrawer(props: {
   trigger: ModelSelectorTrigger
   onClose?: () => void
 }) {
+  const platform = usePlatform()
   const dialog = useDialog()
   const location = useWorkspaceLocation()
 
@@ -355,7 +361,7 @@ export function ModelSelectorDrawer(props: {
       onManage={manage}
       model={props.model}
       provider={props.provider}
-      onConnect={connect}
+      onConnect={platform.providerConnectionsAvailable !== false ? connect : undefined}
       chatgptPlan={chatgptPlan()}
       onClose={() => props.onClose?.()}
     />
@@ -623,6 +629,7 @@ function ChatgptPlanFooter() {
 }
 
 export function DialogSelectModel(props: { provider?: string; model?: ModelState }) {
+  const platform = usePlatform()
   const dialog = useDialog()
   const language = useLanguage()
   const data = useData()
@@ -671,8 +678,8 @@ export function DialogSelectModel(props: { provider?: string; model?: ModelState
   let timer: ReturnType<typeof setTimeout> | undefined
   let pointer: { x: number; y: number } | undefined
 
-  const sections = createMemo(() =>
-    pickerSections({
+  const sections = createMemo<PickerSection<ModelItem>[]>(() =>
+    platform.providerConnectionsAvailable === false ? [{ key: "models", items: controller.models(query.search) }] : pickerSections({
       groups: controller.groups(controller.models(query.search)),
       all: controller.all(),
       favorites: controller.favorites(),
@@ -1253,6 +1260,7 @@ export function DialogSelectModel(props: { provider?: string; model?: ModelState
             placeholder={language.t("dialog.model.search.placeholder")}
             trailing={
               <>
+                <Show when={platform.providerConnectionsAvailable !== false}>
                 <Tooltip
                   placement="top"
                   gutter={4}
@@ -1266,6 +1274,7 @@ export function DialogSelectModel(props: { provider?: string; model?: ModelState
                     onClick={connect}
                   />
                 </Tooltip>
+                </Show>
                 <Tooltip placement="top" gutter={4} value={language.t("dialog.model.manage")} ignoreSafeArea={false}>
                   <IconButton
                     variant="ghost-muted"
@@ -1279,7 +1288,7 @@ export function DialogSelectModel(props: { provider?: string; model?: ModelState
             items={rows()}
             key={(row) => row.id}
             section={(row) => row.section}
-            header={(row) => (
+            header={(row) => platform.providerConnectionsAvailable !== false && (
               <span data-slot="model-dialog-header-label" class="flex min-w-0 flex-1 flex-col">
                 <Show when={row.workspace === "lead" && labels.group()}>
                   {(group) => (
