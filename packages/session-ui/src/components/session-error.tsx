@@ -27,13 +27,20 @@ export function SessionErrorMessage(props: { message: string; links?: boolean })
   )
 }
 
-export function SessionError(props: { message: string }) {
+export function SessionError(props: { message: string; supportURL?: string }) {
   return (
     <Card variant="error" class="error-card" data-kind="session-error-card">
       <div class="flex w-full min-w-0 items-start gap-2">
         <Icon name="outline-hexagonal-warning" class="shrink-0 text-v2-state-fg-danger" />
         <div class="min-w-0">
-          <SessionErrorMessage message={props.message} links />
+          <Show when={props.supportURL} fallback={<SessionErrorMessage message={props.message} links />}>
+            {(url) => (
+              <>
+                Недостаточно токенов. Пополните подписку или{" "}
+                <a data-slot="linked-text-link" href={url()} target="_blank" rel="noopener noreferrer">обратитесь в поддержку</a>.
+              </>
+            )}
+          </Show>
         </div>
       </div>
     </Card>

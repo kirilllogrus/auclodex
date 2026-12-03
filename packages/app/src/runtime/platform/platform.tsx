@@ -34,6 +34,7 @@ export type FatalRendererErrorLog = {
 }
 
 type PlatformBase = {
+  subscriptionSupportURL?: string
   providerConnectionsAvailable?: boolean
   modelRequestsAvailable?: boolean
   requestMicrophone?(): Promise<boolean>

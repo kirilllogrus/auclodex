@@ -1631,7 +1631,7 @@ export function createNextTimelineRowRenderer(input: {
     return (
       <Frame row={current()}>
         <div data-slot="session-turn-message-container" class={`w-full ${padding()}`}>
-          <Switch fallback={<SessionError message={current().text} />}>
+          <Switch fallback={<SessionError message={current().text} supportURL={current().kind === "quota" ? data.subscriptionSupportURL : undefined} />}>
             <Match when={budgetLimit()}>
               {(notice) => (
                 <div

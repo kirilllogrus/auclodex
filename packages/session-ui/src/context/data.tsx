@@ -77,6 +77,7 @@ export const {
   name: "Data",
   init: (props: {
     data: Data
+    subscriptionSupportURL?: string
     directory: string
     sessionID?: string
     /** Whether message meta names the agent; the app follows its Show agent setting. Defaults to true. */
@@ -93,6 +94,9 @@ export const {
     flags?: Readonly<Record<string, boolean>>
   }) => {
     return {
+      get subscriptionSupportURL() {
+        return props.subscriptionSupportURL
+      },
       get store() {
         return props.data
       },

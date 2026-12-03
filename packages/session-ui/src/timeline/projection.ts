@@ -773,6 +773,7 @@ function stepEvent(
 function errorInfo(message: Parameters<typeof usageLimit>[0]): TurnErrorInfo {
   return {
     text: unwrapErrorMessage(message.error?.message ?? ""),
+    ...(message.error?.type === "provider.quota" || message.error?.status === 402 ? { kind: "quota" as const } : {}),
     ...usageLimit(message),
     ...budgetLimit(message),
   }

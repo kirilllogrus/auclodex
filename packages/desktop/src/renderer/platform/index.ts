@@ -23,6 +23,7 @@ export function createDesktopPlatform(api: ElectronAPI, windowState: DesktopWind
     platform: "desktop",
     os,
     version: windowState.version,
+    subscriptionSupportURL: os === "windows" ? "https://t.me/aidatasupport_bot" : undefined,
     providerConnectionsAvailable: os !== "windows",
     get modelRequestsAvailable() {
       return os !== "windows" || hasKey()

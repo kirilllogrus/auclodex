@@ -16,6 +16,7 @@ import { showToast } from "@/shell/notifications/toast"
 import { SessionExportProvider } from "@/session/commands/export-session"
 import { createTurnDiffCache } from "@/session/timeline/turn-diffs"
 import { SessionReferenceMenu, type SessionReferenceMenuTarget } from "@/session/session-reference-menu"
+import { usePlatform } from "@/runtime/platform/platform"
 import { useSettings } from "@/settings/model"
 import {
   INITIAL_SESSION_UI_NAVIGATE_STATE,
@@ -44,6 +45,7 @@ export function SessionUIProvider(
   const tabs = useTabs()
   const language = useLanguage()
   const settings = useSettings()
+  const platform = usePlatform()
   const directory = () => props.directory
 
   const readImage = createMemo<ReadMarkdownImage>(() => {
@@ -260,6 +262,7 @@ export function SessionUIProvider(
     <LocalProvider>
       <DataProvider
         data={sessionUIData()}
+        subscriptionSupportURL={platform.subscriptionSupportURL}
         directory={directory()}
         sessionID={params.id}
         agents={settings.visibility.customAgents()}
