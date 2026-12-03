@@ -112,6 +112,9 @@ export function createTimelineCache(
                 get store() {
                   return store()
                 },
+                get subscriptionSupportURL() {
+                  return data.subscriptionSupportURL
+                },
                 get directory() {
                   return directory()
                 },
